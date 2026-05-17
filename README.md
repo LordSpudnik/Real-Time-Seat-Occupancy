@@ -2,6 +2,8 @@
 
 A real-time seat occupancy monitoring system built with an ESP32 microcontroller, FSR pressure sensors, Firebase Realtime Database, and a vanilla JS web dashboard.
 
+---
+
 ## How It Works
 
 1. FSR sensors under each seat detect pressure via a voltage divider circuit
@@ -9,6 +11,8 @@ A real-time seat occupancy monitoring system built with an ESP32 microcontroller
 3. On state change, ESP32 pushes the update to Firebase (`/seats/A1/state`)
 4. Web dashboard listens to Firebase in real time and updates the seat map instantly
 5. Alert banner triggers automatically when occupancy exceeds 85%
+
+---
 
 ## Project Structure
 
@@ -21,6 +25,8 @@ A real-time seat occupancy monitoring system built with an ESP32 microcontroller
 ├── FSR.ino             # ESP32 Arduino firmware
 └── secrets.h           # WiFi and Firebase credentials (not committed — see below)
 ```
+
+---
 
 ## Setup
 
@@ -69,6 +75,8 @@ A real-time seat occupancy monitoring system built with an ESP32 microcontroller
 
 Each FSR is wired as a voltage divider with a 10kΩ resistor. All FSRs use ADC1 pins to avoid interference from the Wi-Fi module, which disables ADC2 when active.
 
+---
+
 ## Features
 
 - Live seat status updates with under 2 second latency
@@ -78,6 +86,8 @@ Each FSR is wired as a voltage divider with a 10kΩ resistor. All FSRs use ADC1 
 - Responsive web dashboard for desktop and mobile
 - Change-only Firebase writes to minimize network usage
 
+---
+
 ## Limitations
 
 - Fixed ADC threshold of 500 may need tuning depending on seat type, cushion thickness, or user weight
@@ -85,9 +95,13 @@ Each FSR is wired as a voltage divider with a 10kΩ resistor. All FSRs use ADC1 
 - One ESP32 handles up to 4 ADC1-connected sensors; additional seats require additional boards
 - Static objects on seats such as bags will register as occupied
 
+---
+
 ## Security
 
 `config.js` contains your Firebase API key and `secrets.h` contains your WiFi and Firebase credentials. Neither file should ever be committed. Both are listed in `.gitignore`. Use `config.example.js` as the committed reference template for the frontend config. For the firmware, manually create `secrets.h` locally using the template provided above.
+
+---
 
 ## Tech Stack
 
@@ -95,3 +109,13 @@ Each FSR is wired as a voltage divider with a 10kΩ resistor. All FSRs use ADC1 
 - **Firmware:** C++ via Arduino IDE
 - **Backend:** Firebase Realtime Database
 - **Frontend:** HTML5, CSS3, Vanilla JavaScript, Firebase Web SDK
+
+---
+
+## Contributors
+
+| Name |
+|---|
+| Akilan V S |
+| Subash Venkat |
+| Abhishek Prabakar |
